@@ -1,57 +1,69 @@
-# Laravel + Inertia.js + Vue 3 CRUD Practice
+# Laravel + Inertia + Vue CRUD Practice
 
-Laravel (Breeze, Inertia, Vue 3) par bane chhote CRUD modules. Har user sirf apna data dekh aur badal sakta hai.
-
-## Modules
-- **Leads**
-- **Tasks**
-- **Employees**
-- **Posts**
-
-Har module mein Create, Read, Update aur Delete hai.
+A practice project built with Laravel, Inertia.js and Vue 3 to learn full-stack CRUD
+with authentication. It contains multiple modules built one after another.
 
 ## Features
-- Register, Login, Logout (Laravel Breeze)
-- Server-side validation, errors form ke andar dikhte hain
-- Ownership check: dusre user ka record edit/delete nahi ho sakta (`abort_unless`)
-- Delete se pehle confirmation
-- Inertia `useForm` se bina page reload ke form submit
+
+- Authentication (register, login, logout) using Laravel Breeze
+- CRUD modules: Tasks, Posts, Expenses, Leads
+- Expenses: filter by category and month, total amount
+- Leads: validation, edit and delete
+- Each user can see and change only their own data
+- Server-side validation with error messages shown on the form
 
 ## Tech Stack
-- Laravel
-- Inertia.js
-- Vue 3 (Composition API, `<script setup>`)
+
+- Laravel [version]
+- Inertia.js + Vue 3
 - Laravel Breeze
 - Tailwind CSS
 - MySQL
 
 ## Setup
 
-```bash
-git clone https://github.com/toshisingh0/<repo-name>.git
-cd <repo-name>
+1. Clone the repo
+   ```bash
+   git clone https://github.com/toshisingh0/[repo-name].git
+   ```
 
-composer install
-npm install
+2. Install dependencies
+   ```bash
+   composer install
+   npm install
+   ```
 
-cp .env.example .env
-php artisan key:generate
-```
+3. Environment file
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
 
-`.env` mein database ki details bharo:
+4. Create a MySQL database, then update these values in `.env`
+   ```
+   DB_CONNECTION=mysql
+   DB_DATABASE=expense
+   DB_USERNAME=root
+   DB_PASSWORD=
+   ```
 
-```
-DB_CONNECTION=mysql
-DB_DATABASE=your_database
-DB_USERNAME=root
-DB_PASSWORD=
-```
+5. Run migrations
+   ```bash
+   php artisan migrate
+   ```
 
-Phir:
+6. Start the app (two terminals)
+   ```bash
+   php artisan serve
+   npm run dev
+   ```
 
-```bash
-php artisan migrate
-composer run dev
-```
+Open http://localhost:8000 and register a new user.
 
-App `http://localhost:8000` par chalega. (`composer run dev` na
+
+## What I learned
+
+- Inertia flow: controller -> `Inertia::render` -> Vue props
+- `useForm` for form submit, validation errors and processing state
+- Authorization check (`abort_unless`) so users cannot edit other users' records
+- Query filters, search and pagination in Laravel

@@ -1,0 +1,16 @@
+<?php
+
+namespace App\Models;
+use App\Models\User;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Expense extends Model
+{
+    protected $fillable = ['title', 'amount', 'category', 'spent_on'];
+
+
+    public function user(){
+        return $this->belongsTo(User::class);
+    }
+}
